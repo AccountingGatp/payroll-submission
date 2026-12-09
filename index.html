@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timesheet Processor</title>
+<style>
+:root{--g:#0e8a5f;--bg:#f3f6f4;--bd:#e1e7e3;--tx:#10201a;--mu:#5f6e67}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+aside{position:fixed;inset:0 auto 0 0;width:200px;background:linear-gradient(180deg,#0d3b32,#092822);color:#fff;padding:16px 8px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}
+.logo{width:30px;height:30px;border-radius:9px;background:#27b07f;display:grid;place-items:center;font-weight:700}
+.brand b{display:block;font-size:15px;line-height:1.2}
+.brand small{font-size:10px;color:#9cc2b5}
+.nav-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7fa89a;padding:6px 12px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:2px 0;border-radius:10px;color:#cfe3db;text-decoration:none;font-weight:600}
+.nav a i{font-style:normal;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:11px}
+.nav a:hover{background:rgba(255,255,255,.1)}
+main{margin-left:200px;padding:26px 36px 40px}
+.hi{color:var(--g);font-size:13px}
+h1{font-size:28px;margin:2px 0 4px;letter-spacing:-.01em}
+.lead{color:var(--mu);margin:0 0 20px}
+section{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,32,26,.04)}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.ic{width:34px;height:34px;border-radius:10px;background:#e4f3ec;color:var(--g);display:grid;place-items:center;font-weight:700}
+h2{font-size:15px;margin:0}
+.sub{margin:0;color:var(--mu);font-size:12px}
+h3{font-size:13px;margin:16px 0 0}
+.wrap{border:1px solid var(--bd);border-radius:10px;overflow:auto;max-height:420px;margin:10px 0 14px}
+table{border-collapse:separate;border-spacing:0;font-size:12px}
+th,td{padding:6px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #edf1ee}
+th{background:#f1f5f3;color:var(--mu);font-weight:600;position:sticky;top:0;z-index:1}
+.l{text-align:left}
+tbody tr:not(.tot):hover td{background:#f7faf8}
+.tot td{font-weight:700;background:#e9f4ef}
+tr:last-child td{border-bottom:0}
+input[type=number]{width:78px;text-align:right;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:3px 6px}
+input[type=text]{width:160px;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:3px 6px}
+input[type=text]:hover{border-color:#cfdad4}
+input[type=text]:focus{outline:0;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(14,138,95,.15)}
+input[type=number]:hover{border-color:#cfdad4}
+input[type=number]:focus{outline:0;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(14,138,95,.15)}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+button:hover{background:#0b7550}
+button:disabled{background:#b9c7c0;cursor:default}
+#csv{background:#fff;color:var(--g);border:1px solid var(--g)}
+#csv:hover{background:#eef7f2}
+input[type=file]{font:inherit;color:var(--mu)}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;background:#e4f3ec;color:var(--g);border:0;border-radius:8px;padding:7px 14px;margin-right:10px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#log{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mu)}
+#log li{padding:2px 0}
+#log b{color:var(--g)}
+#msg{display:inline-block;margin-top:12px;padding:5px 10px;background:#eef5f1;border-radius:8px;color:var(--mu);font-size:12px}
+.pick{display:inline-block;background:#fdf5dc;border:1px solid #efd993;border-radius:10px;padding:5px 12px}
+.pick small{display:block;font-size:10px;color:#8a6d12}
+.pick select{border:0;background:transparent;font:inherit;font-weight:700;min-width:180px;outline:0}
+.ot{color:#c0392b;font-weight:700}
+.hidden{display:none}
+@media(max-width:800px){aside{display:none}main{margin-left:0;padding:16px}}
+
+/* compact layout */
+aside{width:170px;padding:12px 6px}
+.brand{padding:0 8px 12px}
+.nav a{padding:6px 10px;margin:1px 0}
+main{margin-left:170px;padding:12px 16px 20px}
+h1{font-size:20px;margin:0 0 2px}
+.lead{font-size:12px;margin:0 0 8px}
+section{padding:10px 14px;margin-bottom:10px;border-radius:10px}
+.sh{gap:10px;margin-bottom:8px}
+.ic{width:26px;height:26px;border-radius:8px;font-size:12px}
+h2{font-size:14px}
+h3{margin:0;font-size:13px}
+.wrap{margin:0 0 8px;max-height:62vh}
+section>.wrap:last-child,.two .wrap{margin-bottom:0}
+th,td{padding:3px 8px}
+input[type=number]{width:70px;padding:1px 4px}
+input[type=text]{width:150px;padding:1px 4px}
+button{padding:6px 14px}
+.row{gap:10px}
+#msg{margin:0 0 0 4px;padding:3px 8px}
+#log{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0}
+#log li{padding:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.two table{width:100%}
+.bar{display:flex;align-items:center;min-height:30px;margin-bottom:4px}
+.pick{display:inline-flex;align-items:center;gap:8px;padding:2px 10px}
+.pick small{display:inline;margin:0}
+.pick select{min-width:150px}
+#s4 th{white-space:normal;line-height:1.15;vertical-align:bottom}
+#s4 th,#s4 td{padding:3px 6px}
+#s4 input[type=number]{width:62px}
+#s4 input[type=text]{width:125px}
+#t2 td{padding:1px 8px}
+#t2 input{height:20px;padding:0 4px}
+@media(max-width:1000px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">&#10003;</div><div><b>Timesheet</b><small>Payroll processing</small></div></div>
+  <div class="nav-t">Steps</div>
+  <nav class="nav">
+    <a class="n1" href="#s1"><i>1</i>Upload</a>
+    <a class="n2" href="#s2"><i>2</i>Pivot Table</a>
+    <a class="n3" href="#s3"><i>3</i>Daily Hours</a>
+    <a class="n4" href="#s4"><i>4</i>Final Summary</a>
+  </nav>
+</aside>
+
+<main>
+<div class="hi">Timesheet Processor</div>
+<h1>Process a timesheet</h1>
+<p class="lead">Upload a file and every step runs automatically; the final payroll summary appears below.</p>
+
+<section id="s1">
+  <div class="sh"><div class="ic">1</div><div><h2>Upload timesheet</h2><p class="sub">CSV or Excel. Break rows are removed automatically.</p></div></div>
+  <div class="row">
+    <input type="file" id="file" accept=".csv,.xlsx,.xls">
+  </div>
+  <span id="msg">Needs columns for name, date and hours.</span>
+  <ul id="log"></ul>
+</section>
+
+<section id="s2" class="hidden">
+  <div class="sh"><div class="ic">2</div><div><h2>Pivot table</h2><p class="sub">SUM of hours by employee and date, generated from the uploaded timesheet.</p></div></div>
+  <div class="wrap" id="pivot"></div>
+</section>
+
+<section id="s3" class="hidden">
+  <div class="sh"><div class="ic">3</div><div><h2>Daily working hours &amp; employee totals</h2><p class="sub">Edit hours or actual hours; OT, the pivot, totals and payroll update automatically.</p></div></div>
+  <div class="two">
+    <div>
+      <div class="bar"><label class="pick"><small>Employee</small><select id="emp"></select></label></div>
+      <div class="wrap"><table>
+        <thead><tr><th class="l">Name</th><th class="l">Local Date</th><th>Hours</th><th>Actual Hours</th><th>OT</th></tr></thead>
+        <tbody id="t2"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="bar"><h3>Employee Totals</h3></div>
+      <div class="wrap" id="totals"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="hidden">
+  <div class="sh"><div class="ic">4</div><div><h2>Final payroll summary</h2><p class="sub">Edit rates, mileage, reimbursements and hours.</p></div></div>
+  <div class="wrap"><table>
+    <thead><tr>
+      <th class="l">Name</th><th class="l">Full Name</th><th>Regular Hours</th><th>Overtime</th><th>Total Hours</th>
+      <th>Mileage Units</th><th>Reimbursement Expense</th><th>Miles Amount ($0.70/unit)</th>
+      <th>Hourly Rate</th><th>Regular Pay</th><th>Overtime Rate</th><th>OT Pay</th>
+    </tr></thead>
+    <tbody id="t4"></tbody>
+  </table></div>
+  <div class="row"><button id="xls">Export Excel</button> <button id="csv">Export CSV</button></div>
+</section>
+<section id="s5" class="hidden">
+  <div class="sh"><div class="ic">5</div><div><h2>Contractor payout</h2><p class="sub">Sophia Shaker and Sarah Hogan: Regular Pay and OT Pay are taken from the payroll table above, added together and divided by the hourly rate.</p></div></div>
+  <div class="wrap"><table>
+    <thead><tr><th class="l">Name</th><th>Regular Pay</th><th>OT Pay</th><th>Total (Regular Pay + OT Pay)</th><th>Hourly Rate</th><th>Final Payout Amount (Total &divide; Rate)</th></tr></thead>
+    <tbody id="t5"></tbody>
+  </table></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MILE_RATE = 0.70, DEFAULT_HOURS = 8, OT_MULT = 1.5;
+let D = {}, dates = [], names = [], pay = {}, cur = '';
+
+const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();          // 0=Sun, 6=Sat
+const isWeekend = d => dow(d) % 6 === 0;
+const defA = d => isWeekend(d) ? 0 : DEFAULT_HOURS;                // weekend = all OT
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const RATES = {   // default hourly rates (lowercase name or email -> rate); still editable in the final table
+  'cirilo lopez': 25,
+  'nubia irene cruz': 20, 'cruzvallenubiairene@gmail.com': 20,
+  'elysia': 20, 'elysia castro': 20, 'elysia@shopcrysp.com': 20,
+  'erin pea': 30, 'erinmpea@gmail.com': 30,
+  'kendrick griffin': 22, 'kennynationlc@gmail.com': 22,
+  'rachael bender': 29, 'rachaelvbender@gmail.com': 29,
+  'sophia shaker': 22, 'sophiashaker22@gmail.com': 22,
+  'sarah hogan': 25.5, 'frayedknotfiberart@gmail.com': 25.5,
+  'diana': 19.47, 'diana ramirez': 19.47, 'ramirem1702@gmail.com': 19.47, 'ramirem1702#gmail.com': 19.47,
+  'tracy pea': 20, 'tracypea@att.net': 20
+};
+const FULL = {   // lowercase name or email -> full name
+  'cirilo lopez': 'Cirilo Lopez',
+  'nubia irene cruz': 'Nubia Irene Cruz', 'cruzvallenubiairene@gmail.com': 'Nubia Irene Cruz',
+  'elysia': 'Elysia Castro', 'elysia castro': 'Elysia Castro', 'elysia@shopcrysp.com': 'Elysia Castro',
+  'erin pea': 'Erin Pea', 'erinmpea@gmail.com': 'Erin Pea',
+  'kendrick griffin': 'Kendrick Griffin', 'kennynationlc@gmail.com': 'Kendrick Griffin',
+  'rachael bender': 'Rachael Bender', 'rachaelvbender@gmail.com': 'Rachael Bender',
+  'sophia shaker': 'Sophia Shaker', 'sophiashaker22@gmail.com': 'Sophia Shaker',
+  'sarah hogan': 'Sarah Hogan', 'frayedknotfiberart@gmail.com': 'Sarah Hogan',
+  'diana': 'Diana Ramirez', 'diana ramirez': 'Diana Ramirez',
+  'ramirem1702@gmail.com': 'Diana Ramirez', 'ramirem1702#gmail.com': 'Diana Ramirez',
+  'tracy pea': 'Tracy Pea', 'tracypea@att.net': 'Tracy Pea'
+};
+const fullOf = n => FULL[n.trim().toLowerCase()] || '';
+const ORDER = ['cruzvallenubiairene@gmail.com', 'Elysia', 'Erin Pea', 'Kendrick Griffin', 'Rachael Bender', 'Sophia Shaker', 'Sarah Hogan', 'Diana', 'Tracy Pea'];
+const canon = n => {   // label used in the summary table, in the agreed format
+  const f = fullOf(n);
+  return (f && ORDER.find(o => fullOf(o) === f)) || n;
+};
+const rank = n => { const i = ORDER.indexOf(canon(n)); return i < 0 ? 99 : i; };
+const rateOf = n => RATES[n.trim().toLowerCase()] || 0;
+const r2 = n => Math.round((+n || 0) * 100) / 100;
+const f2 = n => r2(n).toFixed(2);
+const p2 = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const msg = t => { $('msg').textContent = t; };
+const otOf = x => Math.max(0, r2(x.h - x.a));
+
+/* ---------- parsing ---------- */
+function parseCSV(t) {
+  const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { r.push(c); c = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(c); rows.push(r); r = []; c = ''; }
+    else c += ch;
+  }
+  if (c || r.length) { r.push(c); rows.push(r); }
+  return rows;
+}
+function toISO(v) {
+  if (v instanceof Date) return isNaN(v) ? null : new Date(v.getTime() + 432e5).toISOString().slice(0, 10);
+  const s = String(v ?? '').trim(); let m;
+  if (!s) return null;
+  if (m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return m[1] + '-' + p2(m[2]) + '-' + p2(m[3]);
+  if (m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)) {
+    let a = +m[1], b = +m[2], y = +m[3]; if (y < 100) y += 2000;
+    if (a > 12) [a, b] = [b, a];            // handle D/M/Y
+    return y + '-' + p2(a) + '-' + p2(b);   // otherwise M/D/Y
+  }
+  const d = new Date(s);
+  return isNaN(d) ? null : d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+}
+function toHrs(v) {
+  if (typeof v === 'number') return v;
+  const s = String(v ?? '').trim(); let m;
+  if (m = s.match(/^(\d+):(\d{1,2})(?::(\d{1,2}))?$/)) return +m[1] + m[2] / 60 + (m[3] || 0) / 3600;
+  return parseFloat(s) || 0;
+}
+function range(a, b) {
+  const o = [], d = new Date(a + 'T00:00:00Z'), e = new Date(b + 'T00:00:00Z');
+  for (; d <= e; d.setUTCDate(d.getUTCDate() + 1)) o.push(d.toISOString().slice(0, 10));
+  return o;
+}
+
+/* ---------- step 1 ---------- */
+$('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  ['s2', 's3', 's4', 's5'].forEach(s => $(s).classList.add('hidden')); $('log').innerHTML = '';
+  const rd = new FileReader();
+  if (/\.xlsx?$/i.test(f.name)) {
+    if (typeof XLSX === 'undefined') return msg('Excel reading needs the SheetJS library (internet). Save the file as CSV instead.');
+    rd.onload = () => {
+      const wb = XLSX.read(rd.result, { type: 'array', cellDates: true });
+      load(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' }));
+    };
+    rd.readAsArrayBuffer(f);
+  } else {
+    rd.onload = () => load(parseCSV(rd.result));
+    rd.readAsText(f);
+  }
+};
+function load(rows) {
+  rows = rows.filter(r => r.some(c => String(c ?? '').trim() !== ''));
+  if (rows.length < 2) return msg('No data found.');
+  const h = rows[0].map(x => String(x ?? '').trim().toLowerCase());
+  const ni = h.findIndex(x => /name|employee/.test(x));
+  let di = h.findIndex(x => x.includes('local date')); if (di < 0) di = h.findIndex(x => x.includes('date'));
+  let hi = h.findIndex(x => x.includes('hour') && !/actual|overtime|\bot\b/.test(x)); if (hi < 0) hi = h.findIndex(x => x.includes('duration'));
+  if (ni < 0 || di < 0 || hi < 0) return msg('Could not find Name, Date and Hours columns in the header row.');
+
+  const data = rows.slice(1);
+  const kept = data.filter(r => !r.some(c => /break/i.test(String(c ?? ''))));
+  D = {}; const all = [];
+  kept.forEach(r => {
+    const n = String(r[ni] ?? '').trim(), d = toISO(r[di]);
+    if (!n || !d) return;
+    D[n] = D[n] || {}; D[n][d] = D[n][d] || { h: 0, a: defA(d) };
+    D[n][d].h = r2(D[n][d].h + toHrs(r[hi])); all.push(d);
+  });
+  if (!all.length) return msg('No valid rows found after filtering.');
+  all.sort(); dates = range(all[0], all[all.length - 1]); names = Object.keys(D).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  names.forEach(n => dates.forEach(d => D[n][d] = D[n][d] || { h: 0, a: defA(d) }));
+  pay = {}; names.forEach(n => pay[n] = { full: fullOf(n), rate: rateOf(n), otRate: null, miles: 0, reimb: 0, reg: null, ot: null });
+  msg(`${names.length} employees, ${dates.length} days (${dates[0]} to ${dates[dates.length - 1]}), ${data.length - kept.length} break rows removed.`);
+  run();
+}
+function run() {   // runs every step in sequence, logging each one
+  const L = t => $('log').insertAdjacentHTML('beforeend', `<li><b>&#10003;</b> ${t}</li>`);
+  L('Step 1 – Timesheet uploaded, break rows removed');
+  $('emp').innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  ['s2', 's3', 's4', 's5'].forEach(id => $(id).classList.remove('hidden'));
+  renderPivot();
+  L(`Step 2 – Pivot table generated (${names.length} employees &times; ${dates.length} days)`);
+  showEmp(); renderTotals();
+  const ot = names.reduce((a, n) => a + tot(n).ot, 0);
+  L(`Step 3 – Daily hours and OT calculated (${f2(ot)} OT hours, weekends counted fully as OT)`);
+  renderS4();
+  L('Step 4 – Final payroll summary ready (rates and hours remain editable)');
+  $('s4').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ---------- step 2: pivot (see renderPivot) / step 3: daily hours ---------- */
+$('emp').onchange = showEmp;
+function showEmp() {
+  cur = $('emp').value; const e = D[cur];
+  $('t2').innerHTML = dates.map((d, i) => `<tr><td class="l">${esc(cur)}</td><td class="l">${d} <small style="color:${isWeekend(d) ? '#c0392b' : '#8a968f'}">${DAYS[dow(d)]}</small></td>
+    <td><input type="number" step="any" data-d="${d}" data-k="h" value="${e[d].h}"></td>
+    <td><input type="number" step="any" data-d="${d}" data-k="a" value="${e[d].a}"></td>
+    <td id="ot${i}"></td></tr>`).join('') +
+    `<tr class="tot"><td class="l">Grand Total</td><td></td><td id="tH"></td><td id="tA"></td><td id="tO"></td></tr>`;
+  upd2();
+}
+$('t2').oninput = e => {
+  const i = e.target; if (!i.dataset.d) return;
+  D[cur][i.dataset.d][i.dataset.k] = parseFloat(i.value) || 0;
+  upd2(); refresh();
+};
+function upd2() {
+  let H = 0, A = 0, O = 0;
+  dates.forEach((d, i) => {
+    const x = D[cur][d], o = otOf(x); H += x.h; A += x.a; O += o;
+    const c = $('ot' + i); c.textContent = f2(o); c.className = o > 0 ? 'ot' : '';
+  });
+  $('tH').textContent = f2(H); $('tA').textContent = f2(A); $('tO').textContent = f2(O);
+}
+const tot = n => dates.reduce((s, d) => { const x = D[n][d]; s.h += x.h; s.ot += otOf(x); return s; }, { h: 0, ot: 0 });
+
+/* ---------- step 3 ---------- */
+function renderPivot() {
+  const colT = dates.map(() => 0); let grand = 0;
+  let p = `<table><thead><tr><th class="l">Name</th>${dates.map(d => `<th title="${d}">${d.slice(5)}</th>`).join('')}<th>Grand Total</th></tr></thead><tbody>`;
+  names.forEach(n => {
+    let rt = 0;
+    p += `<tr><td class="l">${esc(n)}</td>` + dates.map((d, i) => { const v = D[n][d].h; rt += v; colT[i] += v; return `<td>${v ? f2(v) : ''}</td>`; }).join('');
+    p += `<td><b>${f2(rt)}</b></td></tr>`; grand += rt;
+  });
+  p += `<tr class="tot"><td class="l">Grand Total</td>${colT.map(v => `<td>${f2(v)}</td>`).join('')}<td>${f2(grand)}</td></tr></tbody></table>`;
+  $('pivot').innerHTML = p;
+}
+function renderTotals() {
+  let H = 0, O = 0;
+  let t = `<table><thead><tr><th class="l">Name</th><th>Total Hours</th><th>OT</th><th>Regular Hours</th></tr></thead><tbody>`;
+  names.forEach(n => { const x = tot(n); H += x.h; O += x.ot; t += `<tr><td class="l">${esc(n)}</td><td>${f2(x.h)}</td><td>${f2(x.ot)}</td><td>${f2(x.h - x.ot)}</td></tr>`; });
+  t += `<tr class="tot"><td class="l">Grand Total</td><td>${f2(H)}</td><td>${f2(O)}</td><td>${f2(H - O)}</td></tr></tbody></table>`;
+  $('totals').innerHTML = t;
+}
+
+/* ---------- step 4 ---------- */
+const inp = (i, k) => `<td><input type="number" step="any" data-i="${i}" data-k="${k}"></td>`;
+function renderS4() {
+  $('t4').innerHTML = names.map((n, i) => `<tr><td class="l">${esc(canon(n))}</td><td class="l"><input type="text" data-i="${i}" data-k="full"></td>${inp(i, 'reg')}${inp(i, 'ot')}<td id="c${i}th"></td>
+    ${inp(i, 'miles')}${inp(i, 'reimb')}<td id="c${i}ma"></td>${inp(i, 'rate')}<td id="c${i}rp"></td>${inp(i, 'otRate')}<td id="c${i}op"></td></tr>`).join('') +
+    `<tr class="tot"><td class="l">Total</td><td></td><td id="Treg"></td><td id="Tot"></td><td id="Tth"></td><td id="Tmiles"></td><td id="Treimb"></td><td id="Tma"></td><td></td><td id="Trp"></td><td></td><td id="Top"></td></tr>`;
+  calc(true);
+}
+$('t4').oninput = e => {
+  const i = e.target; if (!i.dataset.k) return;
+  const k = i.dataset.k, p = pay[names[+i.dataset.i]];
+  if (k === 'full') { p.full = i.value; return; }
+  p[k] = (i.value === '' && (k === 'reg' || k === 'ot' || k === 'otRate')) ? null : (parseFloat(i.value) || 0);
+  calc();
+};
+function setIn(i, k, v, force) {
+  const el = document.querySelector(`#t4 input[data-i="${i}"][data-k="${k}"]`);
+  if (el && (force || document.activeElement !== el)) el.value = v;
+}
+function calc(init) {
+  const S = { reg: 0, ot: 0, th: 0, miles: 0, reimb: 0, ma: 0, rp: 0, op: 0 };
+  names.forEach((n, i) => {
+    const p = pay[n], t = tot(n);
+    const reg = p.reg ?? r2(t.h - t.ot), ot = p.ot ?? r2(t.ot), oRate = p.otRate ?? r2(p.rate * OT_MULT);
+    const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = ot * oRate;
+    if (p.reg === null) setIn(i, 'reg', reg); else if (init) setIn(i, 'reg', p.reg, true);
+    if (p.ot === null) setIn(i, 'ot', ot); else if (init) setIn(i, 'ot', p.ot, true);
+    if (p.otRate === null) setIn(i, 'otRate', oRate);
+    if (init) { setIn(i, 'full', p.full, true); setIn(i, 'miles', p.miles, true); setIn(i, 'reimb', p.reimb, true); setIn(i, 'rate', p.rate, true); }
+    $(`c${i}th`).textContent = f2(reg + ot); $(`c${i}ma`).textContent = f2(ma);
+    $(`c${i}rp`).textContent = f2(rp); $(`c${i}op`).textContent = f2(op);
+    S.reg += reg; S.ot += ot; S.th += reg + ot; S.miles += p.miles; S.reimb += p.reimb; S.ma += ma; S.rp += rp; S.op += op;
+  });
+  $('Treg').textContent = f2(S.reg); $('Tot').textContent = f2(S.ot); $('Tth').textContent = f2(S.th);
+  $('Tmiles').textContent = f2(S.miles); $('Treimb').textContent = f2(S.reimb); $('Tma').textContent = f2(S.ma);
+  $('Trp').textContent = f2(S.rp); $('Top').textContent = f2(S.op);
+  calcContractors();
+}
+const CONTRACTORS = ['Sophia Shaker', 'Sarah Hogan'];
+function calcContractors() {   // reads Regular Pay and OT Pay straight from the payroll table
+  $('t5').innerHTML = CONTRACTORS.map(c => {
+    const ns = names.filter(x => fullOf(x) === c);   // same person listed under more than one name/email
+    let rp = 0, op = 0;
+    ns.forEach(n => { const i = names.indexOf(n); rp += +$(`c${i}rp`).textContent; op += +$(`c${i}op`).textContent; });
+    const rate = ns.length ? pay[ns[0]].rate : rateOf(c), total = r2(rp + op);
+    return `<tr><td class="l">${c}</td><td>${f2(rp)}</td><td>${f2(op)}</td><td>${f2(total)}</td><td>${f2(rate)}</td><td><b>${rate ? f2(total / rate) : '0.00'}</b></td></tr>`;
+  }).join('');
+}
+function refresh() {
+  const on = id => !$(id).classList.contains('hidden');
+  if (on('s2')) renderPivot(); if (on('s3')) renderTotals(); if (on('s4')) calc();
+}
+
+/* ---------- export ---------- */
+function tableRows() {
+  const head = ['Name', 'Full Name', 'Regular Hours', 'Overtime', 'Total Hours', 'Mileage Units', 'Reimbursement Expense', 'Miles Amount', 'Hourly Rate', 'Regular Pay', 'Overtime Rate', 'OT Pay'];
+  const rows = [head];
+  names.forEach((n, i) => {
+    const q = k => document.querySelector(`#t4 input[data-i="${i}"][data-k="${k}"]`);
+    const g = id => +$(`c${i}${id}`).textContent, v = k => +q(k).value || 0;
+    rows.push([canon(n), q('full').value, v('reg'), v('ot'), g('th'), v('miles'), v('reimb'), g('ma'), v('rate'), g('rp'), v('otRate'), g('op')]);
+  });
+  const sum = c => r2(rows.slice(1).reduce((s, r) => s + r[c], 0));
+  rows.push(['Total', '', sum(2), sum(3), sum(4), sum(5), sum(6), sum(7), '', sum(9), '', sum(11)]);
+  return rows;
+}
+$('csv').onclick = () => {
+  const csv = tableRows().map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'payroll_summary.csv'; a.click();
+};
+$('xls').onclick = () => {
+  if (typeof XLSX === 'undefined') return alert('Excel export needs the SheetJS library (internet). Use Export CSV instead.');
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tableRows()), 'Payroll Summary');
+  XLSX.writeFile(wb, 'payroll_summary.xlsx');
+};
+</script>
+</body>
+</html>
