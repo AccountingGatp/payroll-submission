@@ -370,7 +370,7 @@ const inp = (i, k) => `<td><input type="number" step="any" data-i="${i}" data-k=
 function renderS4() {
   $('t4').innerHTML = names.map((n, i) => `<tr><td class="l">${esc(canon(n))}</td><td class="l"><input type="text" data-i="${i}" data-k="full"></td>${inp(i, 'reg')}${inp(i, 'ot')}<td id="c${i}th"></td>
     ${inp(i, 'miles')}${inp(i, 'reimb')}<td id="c${i}ma"></td>${inp(i, 'rate')}<td id="c${i}rp"></td>${inp(i, 'otRate')}<td id="c${i}op"></td><td id="c${i}rf"></td><td id="c${i}dp"></td></tr>`).join('') +
-    `<tr class="tot"><td class="l">Total</td><td class="l" id="Tfn"></td><td id="Treg"></td><td id="Tot"></td><td id="Tth"></td><td id="Tmiles"></td><td id="Treimb"></td><td id="Tma"></td><td id="Trate"></td><td id="Trp"></td><td id="Totr"></td><td id="Top"></td><td id="Trf"></td><td id="Tdp"></td></tr>`;
+    `<tr class="tot"><td class="l">Total</td><td class="l" id="Tfn"></td><td id="Treg"></td><td id="Tot"></td><td id="Tth"></td><td id="Tmiles"></td><td id="Treimb"></td><td id="Tma"></td><td></td><td id="Trp"></td><td></td><td id="Top"></td><td id="Trf"></td><td id="Tdp"></td></tr>`;
   calc(true);
 }
 $('t4').oninput = e => {
@@ -407,8 +407,6 @@ function calc(init) {
   $('Trf').textContent = f2(S.rf); $('Tdp').textContent = f2(S.dp);
   // Total row: no empty cells (rates are weighted averages)
   $('Tfn').textContent = `All employees (${names.length})`;
-  $('Trate').textContent = f2(S.reg ? S.rp / S.reg : 0); $('Trate').title = 'Average hourly rate (Regular Pay / Regular Hours)';
-  $('Totr').textContent = f2(S.ot ? S.op / S.ot : 0); $('Totr').title = 'Average overtime rate (OT Pay / Overtime hours)';
   calcContractors();
 }
 const CONTRACTORS = ['Sophia Shaker', 'Sarah Hogan'];
@@ -436,7 +434,7 @@ function tableRows() {
     rows.push([canon(n), q('full').value, v('reg'), v('ot'), g('th'), v('miles'), v('reimb'), g('ma'), v('rate'), g('rp'), v('otRate'), g('op'), g('rf'), g('dp')]);
   });
   const sum = c => r2(rows.slice(1).reduce((s, r) => s + r[c], 0));
-  rows.push(['Total', $('Tfn').textContent, sum(2), sum(3), sum(4), sum(5), sum(6), sum(7), +$('Trate').textContent, sum(9), +$('Totr').textContent, sum(11), sum(12), sum(13)]);
+  rows.push(['Total', $('Tfn').textContent, sum(2), sum(3), sum(4), sum(5), sum(6), sum(7), '', sum(9), '', sum(11), sum(12), sum(13)]);
   return rows;
 }
 $('csv').onclick = () => {
