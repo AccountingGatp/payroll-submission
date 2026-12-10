@@ -8,86 +8,57 @@
 :root{--g:#0e8a5f;--bg:#f3f6f4;--bd:#e1e7e3;--tx:#10201a;--mu:#5f6e67}
 *{box-sizing:border-box}
 body{margin:0;font:13px/1.45 Inter,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--tx)}
-aside{position:fixed;inset:0 auto 0 0;width:200px;background:linear-gradient(180deg,#0d3b32,#092822);color:#fff;padding:16px 8px}
-.brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}
+aside{position:fixed;inset:0 auto 0 0;width:170px;background:linear-gradient(180deg,#0d3b32,#092822);color:#fff;padding:12px 6px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 12px}
 .logo{width:30px;height:30px;border-radius:9px;background:#27b07f;display:grid;place-items:center;font-weight:700}
 .brand b{display:block;font-size:15px;line-height:1.2}
 .brand small{font-size:10px;color:#9cc2b5}
 .nav-t{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7fa89a;padding:6px 12px}
-.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:2px 0;border-radius:10px;color:#cfe3db;text-decoration:none;font-weight:600}
+.nav a{display:flex;align-items:center;gap:10px;padding:6px 10px;margin:1px 0;border-radius:10px;color:#cfe3db;text-decoration:none;font-weight:600}
 .nav a i{font-style:normal;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:11px}
 .nav a:hover{background:rgba(255,255,255,.1)}
-main{margin-left:200px;padding:26px 36px 40px}
+main{margin-left:170px;padding:12px 16px 20px}
 .hi{color:var(--g);font-size:13px}
-h1{font-size:28px;margin:2px 0 4px;letter-spacing:-.01em}
-.lead{color:var(--mu);margin:0 0 20px}
-section{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,32,26,.04)}
-.sh{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.ic{width:34px;height:34px;border-radius:10px;background:#e4f3ec;color:var(--g);display:grid;place-items:center;font-weight:700}
-h2{font-size:15px;margin:0}
+h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:12px;margin:0 0 8px}
+section{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,32,26,.04)}
+.sh{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ic{width:26px;height:26px;border-radius:8px;background:#e4f3ec;color:var(--g);display:grid;place-items:center;font-weight:700;font-size:12px}
+h2{font-size:14px;margin:0}
 .sub{margin:0;color:var(--mu);font-size:12px}
-h3{font-size:13px;margin:16px 0 0}
-.wrap{border:1px solid var(--bd);border-radius:10px;overflow:auto;max-height:420px;margin:10px 0 14px}
+h3{font-size:13px;margin:0}
+.wrap{border:1px solid var(--bd);border-radius:10px;overflow:auto;max-height:62vh;margin:0 0 8px}
 table{border-collapse:separate;border-spacing:0;font-size:12px}
-th,td{padding:6px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #edf1ee}
+.two table{width:100%}
+th,td{padding:3px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #edf1ee}
 th{background:#f1f5f3;color:var(--mu);font-weight:600;position:sticky;top:0;z-index:1}
 .l{text-align:left}
 tbody tr:not(.tot):hover td{background:#f7faf8}
 .tot td{font-weight:700;background:#e9f4ef}
 tr:last-child td{border-bottom:0}
-input[type=number]{width:78px;text-align:right;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:3px 6px}
-input[type=text]{width:160px;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:3px 6px}
-input[type=text]:hover{border-color:#cfdad4}
-input[type=text]:focus{outline:0;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(14,138,95,.15)}
-input[type=number]:hover{border-color:#cfdad4}
-input[type=number]:focus{outline:0;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(14,138,95,.15)}
-button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+input[type=number]{width:70px;text-align:right;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:1px 4px}
+input[type=text]{width:150px;border:1px solid transparent;background:#f6f9f7;border-radius:6px;font:inherit;padding:1px 4px}
+input[type=text]:hover,input[type=number]:hover{border-color:#cfdad4}
+input[type=text]:focus,input[type=number]:focus{outline:0;border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(14,138,95,.15)}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:6px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 button:hover{background:#0b7550}
 button:disabled{background:#b9c7c0;cursor:default}
 #csv{background:#fff;color:var(--g);border:1px solid var(--g)}
 #csv:hover{background:#eef7f2}
 input[type=file]{font:inherit;color:var(--mu)}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;background:#e4f3ec;color:var(--g);border:0;border-radius:8px;padding:7px 14px;margin-right:10px;cursor:pointer}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#log{margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mu)}
-#log li{padding:2px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#log{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mu)}
+#log li{padding:0}
 #log b{color:var(--g)}
-#msg{display:inline-block;margin-top:12px;padding:5px 10px;background:#eef5f1;border-radius:8px;color:var(--mu);font-size:12px}
-.pick{display:inline-block;background:#fdf5dc;border:1px solid #efd993;border-radius:10px;padding:5px 12px}
-.pick small{display:block;font-size:10px;color:#8a6d12}
-.pick select{border:0;background:transparent;font:inherit;font-weight:700;min-width:180px;outline:0}
+#msg{display:inline-block;margin:0 0 0 4px;padding:3px 8px;background:#eef5f1;border-radius:8px;color:var(--mu);font-size:12px}
+.pick{display:inline-flex;align-items:center;gap:8px;background:#fdf5dc;border:1px solid #efd993;border-radius:10px;padding:2px 10px}
+.pick small{display:inline;margin:0;font-size:10px;color:#8a6d12}
+.pick select{border:0;background:transparent;font:inherit;font-weight:700;min-width:150px;outline:0}
 .ot{color:#c0392b;font-weight:700}
 .hidden{display:none}
-@media(max-width:800px){aside{display:none}main{margin-left:0;padding:16px}}
-
-/* compact layout */
-aside{width:170px;padding:12px 6px}
-.brand{padding:0 8px 12px}
-.nav a{padding:6px 10px;margin:1px 0}
-main{margin-left:170px;padding:12px 16px 20px}
-h1{font-size:20px;margin:0 0 2px}
-.lead{font-size:12px;margin:0 0 8px}
-section{padding:10px 14px;margin-bottom:10px;border-radius:10px}
-.sh{gap:10px;margin-bottom:8px}
-.ic{width:26px;height:26px;border-radius:8px;font-size:12px}
-h2{font-size:14px}
-h3{margin:0;font-size:13px}
-.wrap{margin:0 0 8px;max-height:62vh}
-section>.wrap:last-child,.two .wrap{margin-bottom:0}
-th,td{padding:3px 8px}
-input[type=number]{width:70px;padding:1px 4px}
-input[type=text]{width:150px;padding:1px 4px}
-button{padding:6px 14px}
-.row{gap:10px}
-#msg{margin:0 0 0 4px;padding:3px 8px}
-#log{display:flex;flex-wrap:wrap;gap:2px 16px;margin:6px 0 0}
-#log li{padding:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-.two table{width:100%}
 .bar{display:flex;align-items:center;min-height:30px;margin-bottom:4px}
-.pick{display:inline-flex;align-items:center;gap:8px;padding:2px 10px}
-.pick small{display:inline;margin:0}
-.pick select{min-width:150px}
 #s4 th{white-space:normal;line-height:1.15;vertical-align:bottom}
 #s4 th,#s4 td{padding:3px 4px}
 #s4 input[type=number]{width:54px}
@@ -95,6 +66,7 @@ button{padding:6px 14px}
 #t2 td{padding:1px 8px}
 #t2 input{height:20px;padding:0 4px}
 @media(max-width:1000px){.two{grid-template-columns:1fr}}
+@media(max-width:800px){aside{display:none}main{margin-left:0;padding:16px}}
 </style>
 </head>
 <body>
@@ -116,9 +88,7 @@ button{padding:6px 14px}
 
 <section id="s1">
   <div class="sh"><div class="ic">1</div><div><h2>Upload timesheet</h2><p class="sub">CSV or Excel. Only Lunch Break rows (unpaid) are removed; all other breaks are paid and kept.</p></div></div>
-  <div class="row">
-    <input type="file" id="file" accept=".csv,.xlsx,.xls">
-  </div>
+  <div class="row"><input type="file" id="file" accept=".csv,.xlsx,.xls"></div>
   <span id="msg">Needs columns for name, date and hours.</span>
   <ul id="log"></ul>
 </section>
@@ -129,12 +99,12 @@ button{padding:6px 14px}
 </section>
 
 <section id="s3" class="hidden">
-  <div class="sh"><div class="ic">3</div><div><h2>Daily working hours &amp; employee totals</h2><p class="sub">Edit hours or actual hours; OT, the pivot, totals and payroll update automatically.</p></div></div>
+  <div class="sh"><div class="ic">3</div><div><h2>Daily working hours &amp; employee totals</h2><p class="sub">Edit hours or actual hours; OT, the pivot, totals and payroll update automatically. OT shown here excludes Double OT.</p></div></div>
   <div class="two">
     <div>
       <div class="bar"><label class="pick"><small>Employee</small><select id="emp"></select></label></div>
       <div class="wrap"><table>
-        <thead><tr><th class="l">Name</th><th class="l">Local Date</th><th>Hours</th><th>Actual Hours</th><th>OT</th><th>Double Over Time</th></tr></thead>
+        <thead><tr><th class="l">Name</th><th class="l">Local Date</th><th>Hours</th><th>Actual Hours</th><th>OT (excluding Double OT)</th><th>Double OT</th></tr></thead>
         <tbody id="t2"></tbody>
       </table></div>
     </div>
@@ -146,7 +116,7 @@ button{padding:6px 14px}
 </section>
 
 <section id="s4" class="hidden">
-  <div class="sh"><div class="ic">4</div><div><h2>Final payroll summary</h2><p class="sub">Edit rates, mileage, reimbursements and hours.</p></div></div>
+  <div class="sh"><div class="ic">4</div><div><h2>Final payroll summary</h2><p class="sub">Edit rates, mileage, reimbursements and hours. OT excludes Double OT; the two categories are paid separately.</p></div></div>
   <div class="wrap"><table>
     <thead><tr>
       <th class="l">Name</th><th class="l">Full Name</th><th>Regular Hours</th><th>Overtime</th><th>Double OT</th><th>Total Hours</th>
@@ -155,12 +125,13 @@ button{padding:6px 14px}
     </tr></thead>
     <tbody id="t4"></tbody>
   </table></div>
-  <div class="row"><button id="xls">Export Excel</button> <button id="csv">Export CSV</button></div>
+  <div class="row"><button id="xls">Export Excel</button><button id="csv">Export CSV</button></div>
 </section>
+
 <section id="s5" class="hidden">
   <div class="sh"><div class="ic">5</div><div><h2>Contractor payout</h2><p class="sub">Sophia Shaker and Sarah Hogan: Regular Pay and OT Pay are taken from the payroll table above, added together and divided by the hourly rate.</p></div></div>
   <div class="wrap"><table>
-    <thead><tr><th class="l">Name</th><th>Regular Pay</th><th>OT Pay</th><th>Total (Regular Pay + OT Pay)</th><th>Hourly Rate</th><th>Final Payout Amount (Total &divide; Rate)</th></tr></thead>
+    <thead><tr><th class="l">Name</th><th>Regular Pay</th><th>OT Pay</th><th>Total (Regular Pay + OT Pay)</th><th>Hourly Rate</th><th>Final Payout Amount (Total ÷ Rate)</th></tr></thead>
     <tbody id="t5"></tbody>
   </table></div>
 </section>
@@ -172,11 +143,11 @@ const $ = id => document.getElementById(id);
 const MILE_RATE = 0.70, DEFAULT_HOURS = 8, OT_MULT = 1.5;
 let D = {}, dates = [], names = [], pay = {}, cur = '';
 
-const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();          // 0=Sun, 6=Sat
+const dow = d => new Date(d + 'T00:00:00Z').getUTCDay();
 const isWeekend = d => dow(d) % 6 === 0;
-const defA = d => isWeekend(d) ? 0 : DEFAULT_HOURS;                // weekend = all OT
+const defA = d => isWeekend(d) ? 0 : DEFAULT_HOURS;
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const RATES = {   // default hourly rates (lowercase name or email -> rate); still editable in the final table
+const RATES = {
   'cirilo lopez': 25,
   'nubia irene cruz': 20, 'cruzvallenubiairene@gmail.com': 20,
   'elysia': 20, 'elysia castro': 20, 'elysia@shopcrysp.com': 20,
@@ -188,7 +159,7 @@ const RATES = {   // default hourly rates (lowercase name or email -> rate); sti
   'diana': 19.47, 'diana ramirez': 19.47, 'ramirem1702@gmail.com': 19.47, 'ramirem1702#gmail.com': 19.47,
   'tracy pea': 20, 'tracypea@att.net': 20
 };
-const FULL = {   // lowercase name or email -> full name
+const FULL = {
   'cirilo lopez': 'Cirilo Lopez',
   'nubia irene cruz': 'Nubia Irene Cruz', 'cruzvallenubiairene@gmail.com': 'Nubia Irene Cruz',
   'elysia': 'Elysia Castro', 'elysia castro': 'Elysia Castro', 'elysia@shopcrysp.com': 'Elysia Castro',
@@ -203,7 +174,7 @@ const FULL = {   // lowercase name or email -> full name
 };
 const fullOf = n => FULL[n.trim().toLowerCase()] || '';
 const ORDER = ['cruzvallenubiairene@gmail.com', 'Elysia', 'Erin Pea', 'Kendrick Griffin', 'Rachael Bender', 'Sophia Shaker', 'Sarah Hogan', 'Diana', 'Tracy Pea'];
-const canon = n => {   // label used in the summary table, in the agreed format
+const canon = n => {
   const f = fullOf(n);
   return (f && ORDER.find(o => fullOf(o) === f)) || n;
 };
@@ -214,7 +185,6 @@ const f2 = n => r2(n).toFixed(2);
 const p2 = n => String(n).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const msg = t => { $('msg').textContent = t; };
-const otOf = x => Math.max(0, r2(x.h - x.a));
 
 /* ---------- parsing ---------- */
 function parseCSV(t) {
@@ -237,8 +207,8 @@ function toISO(v) {
   if (m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return m[1] + '-' + p2(m[2]) + '-' + p2(m[3]);
   if (m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)) {
     let a = +m[1], b = +m[2], y = +m[3]; if (y < 100) y += 2000;
-    if (a > 12) [a, b] = [b, a];            // handle D/M/Y
-    return y + '-' + p2(a) + '-' + p2(b);   // otherwise M/D/Y
+    if (a > 12) [a, b] = [b, a];
+    return y + '-' + p2(a) + '-' + p2(b);
   }
   const d = new Date(s);
   return isNaN(d) ? null : d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
@@ -282,7 +252,6 @@ function load(rows) {
   if (ni < 0 || di < 0 || hi < 0) return msg('Could not find Name, Date and Hours columns in the header row.');
 
   const data = rows.slice(1);
-  // Only Lunch Break is unpaid and removed. Every other row (Rest / Tea / Simple / any other break) is paid and kept.
   const isUnpaid = r => r.some(c => /lunch\s*break/i.test(String(c ?? '')));
   const kept = data.filter(r => !isUnpaid(r));
   D = {}; const all = [];
@@ -299,7 +268,7 @@ function load(rows) {
   msg(`${names.length} employees, ${dates.length} days (${dates[0]} to ${dates[dates.length - 1]}), ${data.length - kept.length} Lunch Break rows removed.`);
   run();
 }
-function run() {   // runs every step in sequence, logging each one
+function run() {
   const L = t => $('log').insertAdjacentHTML('beforeend', `<li><b>&#10003;</b> ${t}</li>`);
   L('Step 1 – Timesheet uploaded, Lunch Break rows removed (other breaks kept)');
   $('emp').innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
@@ -308,13 +277,14 @@ function run() {   // runs every step in sequence, logging each one
   L(`Step 2 – Pivot table generated (${names.length} employees &times; ${dates.length} days)`);
   showEmp(); renderTotals();
   const ot = names.reduce((a, n) => a + tot(n).ot, 0);
-  L(`Step 3 – Daily hours and OT calculated (${f2(ot)} OT hours, weekends counted fully as OT)`);
+  L(`Step 3 – Daily hours and OT calculated (${f2(ot)} regular OT hours; Double OT shown separately)`);
   renderS4();
   L('Step 4 – Final payroll summary ready (rates and hours remain editable)');
+  L('Step 5 – Contractor payout calculated');
   $('s4').scrollIntoView({ behavior: 'smooth' });
 }
 
-/* ---------- step 2: pivot (see renderPivot) / step 3: daily hours ---------- */
+/* ---------- step 2: pivot / step 3: daily hours ---------- */
 $('emp').onchange = showEmp;
 function showEmp() {
   cur = $('emp').value; const e = D[cur];
@@ -330,7 +300,11 @@ $('t2').oninput = e => {
   D[cur][i.dataset.d][i.dataset.k] = parseFloat(i.value) || 0;
   upd2(); refresh();
 };
-const dotOf = x => Math.max(0, r2(x.h - 12));   // Double Over Time: hours above 12 in a day
+
+/* Double OT is the portion of a day's hours above 12.
+   OT displayed and paid below excludes that Double OT portion. */
+const dotOf = x => Math.max(0, r2(x.h - 12));
+const otOf = x => Math.max(0, r2(x.h - x.a - dotOf(x)));
 function upd2() {
   let H = 0, A = 0, O = 0, DT = 0;
   dates.forEach((d, i) => {
@@ -338,20 +312,23 @@ function upd2() {
     const c = $('ot' + i); c.textContent = f2(o); c.className = o > 0 ? 'ot' : '';
     const e = $('dot' + i); e.textContent = f2(dt); e.className = dt > 0 ? 'ot' : '';
   });
-  $('tH').textContent = f2(H); $('tA').textContent = f2(A); $('tO').textContent = f2(O);
-  $('tD').textContent = DT > 0 ? 'OT - Sum of Double Over Time= ' + f2(O - DT) : f2(0);   // no Double Over Time worked -> 0
-  $('tD').title = 'Sum of Double Over Time = ' + f2(DT);
+  $('tH').textContent = f2(H); $('tA').textContent = f2(A);
+  $('tO').textContent = f2(O); $('tD').textContent = f2(DT);
 }
 const dotTot = n => r2(dates.reduce((a, d) => a + dotOf(D[n][d]), 0));
-const tot = n => dates.reduce((s, d) => { const x = D[n][d]; s.h += x.h; s.ot += otOf(x); return s; }, { h: 0, ot: 0 });
+const tot = n => dates.reduce((s, d) => {
+  const x = D[n][d]; s.h += x.h; s.ot += otOf(x); return s;
+}, { h: 0, ot: 0 });
 
-/* ---------- step 3 ---------- */
+/* ---------- employee totals ---------- */
 function renderPivot() {
   const colT = dates.map(() => 0); let grand = 0;
   let p = `<table><thead><tr><th class="l">Name</th>${dates.map(d => `<th title="${d}">${d.slice(5)}</th>`).join('')}<th>Grand Total</th></tr></thead><tbody>`;
   names.forEach(n => {
     let rt = 0;
-    p += `<tr><td class="l">${esc(n)}</td>` + dates.map((d, i) => { const v = D[n][d].h; rt += v; colT[i] += v; return `<td>${v ? f2(v) : ''}</td>`; }).join('');
+    p += `<tr><td class="l">${esc(n)}</td>` + dates.map((d, i) => {
+      const v = D[n][d].h; rt += v; colT[i] += v; return `<td>${v ? f2(v) : ''}</td>`;
+    }).join('');
     p += `<td><b>${f2(rt)}</b></td></tr>`; grand += rt;
   });
   p += `<tr class="tot"><td class="l">Grand Total</td>${colT.map(v => `<td>${f2(v)}</td>`).join('')}<td>${f2(grand)}</td></tr></tbody></table>`;
@@ -359,9 +336,9 @@ function renderPivot() {
 }
 function renderTotals() {
   let H = 0, O = 0, DT = 0, R = 0;
-  let t = `<table><thead><tr><th class="l">Name</th><th>Total Hours</th><th>OT</th><th>Double OT</th><th>Regular Hours</th></tr></thead><tbody>`;
+  let t = `<table><thead><tr><th class="l">Name</th><th>Total Hours</th><th>OT (excluding Double OT)</th><th>Double OT</th><th>Regular Hours</th></tr></thead><tbody>`;
   names.forEach(n => {
-    const x = tot(n), dt = dotTot(n), reg = r2(x.h - x.ot - dt);   // Regular = Total - OT - Double OT
+    const x = tot(n), dt = dotTot(n), reg = r2(x.h - x.ot - dt);
     H += x.h; O += x.ot; DT += dt; R += reg;
     t += `<tr><td class="l">${esc(n)}</td><td>${f2(x.h)}</td><td>${f2(x.ot)}</td><td>${f2(dt)}</td><td>${f2(reg)}</td></tr>`;
   });
@@ -369,7 +346,7 @@ function renderTotals() {
   $('totals').innerHTML = t;
 }
 
-/* ---------- step 4 ---------- */
+/* ---------- step 4: payroll ---------- */
 const inp = (i, k) => `<td><input type="number" step="any" data-i="${i}" data-k="${k}"></td>`;
 function renderS4() {
   $('t4').innerHTML = names.map((n, i) => `<tr><td class="l">${esc(canon(n))}</td><td class="l"><input type="text" data-i="${i}" data-k="full"></td>${inp(i, 'reg')}${inp(i, 'ot')}<td id="c${i}dt"></td><td id="c${i}th"></td>
@@ -393,7 +370,7 @@ function calc(init) {
   names.forEach((n, i) => {
     const p = pay[n], t = tot(n);
     const dot = dotTot(n), reg = p.reg ?? r2(t.h - t.ot - dot), ot = p.ot ?? r2(t.ot), oRate = p.otRate ?? r2(p.rate * OT_MULT);
-    const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = (dot > 0 ? Math.max(0, ot - dot) : ot) * oRate;   // with Double OT: OT Pay = (OT - Double OT) x OT rate
+    const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = ot * oRate;
     if (p.reg === null) setIn(i, 'reg', reg); else if (init) setIn(i, 'reg', p.reg, true);
     if (p.ot === null) setIn(i, 'ot', ot); else if (init) setIn(i, 'ot', p.ot, true);
     if (p.otRate === null) setIn(i, 'otRate', oRate);
@@ -401,7 +378,7 @@ function calc(init) {
     $(`c${i}th`).textContent = f2(reg + ot + dot); $(`c${i}ma`).textContent = f2(ma);
     $(`c${i}rp`).textContent = f2(rp); $(`c${i}op`).textContent = f2(op);
     $(`c${i}dt`).textContent = f2(dot); S.dt += dot;
-    const dp = dot * (p.rate * 2);   // Double OT Pay = Double OT x (Hourly Rate x 2)
+    const dp = dot * (p.rate * 2);
     $(`c${i}dp`).textContent = f2(dp); S.dp += dp;
     S.reg += reg; S.ot += ot; S.th += reg + ot + dot; S.miles += p.miles; S.reimb += p.reimb; S.ma += ma; S.rp += rp; S.op += op;
   });
@@ -409,28 +386,33 @@ function calc(init) {
   $('Tmiles').textContent = f2(S.miles); $('Treimb').textContent = f2(S.reimb); $('Tma').textContent = f2(S.ma);
   $('Trp').textContent = f2(S.rp); $('Top').textContent = f2(S.op);
   $('Tdt').textContent = f2(S.dt); $('Tdp').textContent = f2(S.dp);
-  // Total row: no empty cells (rates are weighted averages)
   $('Tfn').textContent = `All employees (${names.length})`;
   calcContractors();
 }
 const CONTRACTORS = ['Sophia Shaker', 'Sarah Hogan'];
-function calcContractors() {   // reads Regular Pay and OT Pay straight from the payroll table
+function calcContractors() {
   $('t5').innerHTML = CONTRACTORS.map(c => {
-    const ns = names.filter(x => fullOf(x) === c);   // same person listed under more than one name/email
+    const ns = names.filter(x => fullOf(x) === c);
     let rp = 0, op = 0;
-    ns.forEach(n => { const i = names.indexOf(n); rp += +$(`c${i}rp`).textContent; op += +$(`c${i}op`).textContent; });
+    ns.forEach(n => {
+      const i = names.indexOf(n);
+      rp += +$(`c${i}rp`).textContent;
+      op += +$(`c${i}op`).textContent;
+    });
     const rate = ns.length ? pay[ns[0]].rate : rateOf(c), total = r2(rp + op);
     return `<tr><td class="l">${c}</td><td>${f2(rp)}</td><td>${f2(op)}</td><td>${f2(total)}</td><td>${f2(rate)}</td><td><b>${rate ? f2(total / rate) : '0.00'}</b></td></tr>`;
   }).join('');
 }
 function refresh() {
   const on = id => !$(id).classList.contains('hidden');
-  if (on('s2')) renderPivot(); if (on('s3')) renderTotals(); if (on('s4')) calc();
+  if (on('s2')) renderPivot();
+  if (on('s3')) renderTotals();
+  if (on('s4')) calc();
 }
 
 /* ---------- export ---------- */
 function tableRows() {
-  const head = ['Name', 'Full Name', 'Regular Hours', 'Overtime', 'Double OT', 'Total Hours', 'Mileage Units', 'Reimbursement Expense', 'Miles Amount', 'Hourly Rate', 'Regular Pay', 'Overtime Rate', 'OT Pay', 'Double OT Pay'];
+  const head = ['Name', 'Full Name', 'Regular Hours', 'Overtime (excluding Double OT)', 'Double OT', 'Total Hours', 'Mileage Units', 'Reimbursement Expense', 'Miles Amount', 'Hourly Rate', 'Regular Pay', 'Overtime Rate', 'OT Pay', 'Double OT Pay'];
   const rows = [head];
   names.forEach((n, i) => {
     const q = k => document.querySelector(`#t4 input[data-i="${i}"][data-k="${k}"]`);
@@ -446,6 +428,7 @@ $('csv').onclick = () => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   a.download = 'payroll_summary.csv'; a.click();
+  URL.revokeObjectURL(a.href);
 };
 $('xls').onclick = () => {
   if (typeof XLSX === 'undefined') return alert('Excel export needs the SheetJS library (internet). Use Export CSV instead.');
