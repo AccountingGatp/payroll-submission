@@ -393,7 +393,7 @@ function calc(init) {
   names.forEach((n, i) => {
     const p = pay[n], t = tot(n);
     const dot = dotTot(n), reg = p.reg ?? r2(t.h - t.ot - dot), ot = p.ot ?? r2(t.ot), oRate = p.otRate ?? r2(p.rate * OT_MULT);
-    const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = ot * oRate;
+    const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = (dot > 0 ? Math.max(0, ot - dot) : ot) * oRate;   // with Double OT: OT Pay = (OT - Double OT) x OT rate
     if (p.reg === null) setIn(i, 'reg', reg); else if (init) setIn(i, 'reg', p.reg, true);
     if (p.ot === null) setIn(i, 'ot', ot); else if (init) setIn(i, 'ot', p.ot, true);
     if (p.otRate === null) setIn(i, 'otRate', oRate);
