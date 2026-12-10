@@ -149,9 +149,9 @@ button{padding:6px 14px}
   <div class="sh"><div class="ic">4</div><div><h2>Final payroll summary</h2><p class="sub">Edit rates, mileage, reimbursements and hours.</p></div></div>
   <div class="wrap"><table>
     <thead><tr>
-      <th class="l">Name</th><th class="l">Full Name</th><th>Regular Hours</th><th>Overtime</th><th>Total Hours</th>
+      <th class="l">Name</th><th class="l">Full Name</th><th>Regular Hours</th><th>Overtime</th><th>Double OT</th><th>Total Hours</th>
       <th>Mileage Units</th><th>Reimbursement Expense</th><th>Miles Amount ($0.70/unit)</th>
-      <th>Hourly Rate</th><th>Regular Pay</th><th>Overtime Rate</th><th>OT Pay</th><th>RPFDO</th><th>Double OT Pay</th>
+      <th>Hourly Rate</th><th>Regular Pay</th><th>Overtime Rate</th><th>OT Pay</th><th>Double OT Pay</th>
     </tr></thead>
     <tbody id="t4"></tbody>
   </table></div>
@@ -358,19 +358,23 @@ function renderPivot() {
   $('pivot').innerHTML = p;
 }
 function renderTotals() {
-  let H = 0, O = 0;
-  let t = `<table><thead><tr><th class="l">Name</th><th>Total Hours</th><th>OT</th><th>Regular Hours</th></tr></thead><tbody>`;
-  names.forEach(n => { const x = tot(n); H += x.h; O += x.ot; t += `<tr><td class="l">${esc(n)}</td><td>${f2(x.h)}</td><td>${f2(x.ot)}</td><td>${f2(x.h - x.ot)}</td></tr>`; });
-  t += `<tr class="tot"><td class="l">Grand Total</td><td>${f2(H)}</td><td>${f2(O)}</td><td>${f2(H - O)}</td></tr></tbody></table>`;
+  let H = 0, O = 0, DT = 0, R = 0;
+  let t = `<table><thead><tr><th class="l">Name</th><th>Total Hours</th><th>OT</th><th>Double OT</th><th>Regular Hours</th></tr></thead><tbody>`;
+  names.forEach(n => {
+    const x = tot(n), dt = dotTot(n), reg = r2(x.h - x.ot - dt);   // Regular = Total - OT - Double OT
+    H += x.h; O += x.ot; DT += dt; R += reg;
+    t += `<tr><td class="l">${esc(n)}</td><td>${f2(x.h)}</td><td>${f2(x.ot)}</td><td>${f2(dt)}</td><td>${f2(reg)}</td></tr>`;
+  });
+  t += `<tr class="tot"><td class="l">Grand Total</td><td>${f2(H)}</td><td>${f2(O)}</td><td>${f2(DT)}</td><td>${f2(R)}</td></tr></tbody></table>`;
   $('totals').innerHTML = t;
 }
 
 /* ---------- step 4 ---------- */
 const inp = (i, k) => `<td><input type="number" step="any" data-i="${i}" data-k="${k}"></td>`;
 function renderS4() {
-  $('t4').innerHTML = names.map((n, i) => `<tr><td class="l">${esc(canon(n))}</td><td class="l"><input type="text" data-i="${i}" data-k="full"></td>${inp(i, 'reg')}${inp(i, 'ot')}<td id="c${i}th"></td>
-    ${inp(i, 'miles')}${inp(i, 'reimb')}<td id="c${i}ma"></td>${inp(i, 'rate')}<td id="c${i}rp"></td>${inp(i, 'otRate')}<td id="c${i}op"></td><td id="c${i}rf"></td><td id="c${i}dp"></td></tr>`).join('') +
-    `<tr class="tot"><td class="l">Total</td><td class="l" id="Tfn"></td><td id="Treg"></td><td id="Tot"></td><td id="Tth"></td><td id="Tmiles"></td><td id="Treimb"></td><td id="Tma"></td><td></td><td id="Trp"></td><td></td><td id="Top"></td><td id="Trf"></td><td id="Tdp"></td></tr>`;
+  $('t4').innerHTML = names.map((n, i) => `<tr><td class="l">${esc(canon(n))}</td><td class="l"><input type="text" data-i="${i}" data-k="full"></td>${inp(i, 'reg')}${inp(i, 'ot')}<td id="c${i}dt"></td><td id="c${i}th"></td>
+    ${inp(i, 'miles')}${inp(i, 'reimb')}<td id="c${i}ma"></td>${inp(i, 'rate')}<td id="c${i}rp"></td>${inp(i, 'otRate')}<td id="c${i}op"></td><td id="c${i}dp"></td></tr>`).join('') +
+    `<tr class="tot"><td class="l">Total</td><td class="l" id="Tfn"></td><td id="Treg"></td><td id="Tot"></td><td id="Tdt"></td><td id="Tth"></td><td id="Tmiles"></td><td id="Treimb"></td><td id="Tma"></td><td></td><td id="Trp"></td><td></td><td id="Top"></td><td id="Tdp"></td></tr>`;
   calc(true);
 }
 $('t4').oninput = e => {
@@ -385,26 +389,26 @@ function setIn(i, k, v, force) {
   if (el && (force || document.activeElement !== el)) el.value = v;
 }
 function calc(init) {
-  const S = { reg: 0, ot: 0, th: 0, miles: 0, reimb: 0, ma: 0, rp: 0, op: 0, rf: 0, dp: 0 };
+  const S = { reg: 0, ot: 0, th: 0, miles: 0, reimb: 0, ma: 0, rp: 0, op: 0, dt: 0, dp: 0 };
   names.forEach((n, i) => {
     const p = pay[n], t = tot(n);
-    const reg = p.reg ?? r2(t.h - t.ot), ot = p.ot ?? r2(t.ot), oRate = p.otRate ?? r2(p.rate * OT_MULT);
+    const dot = dotTot(n), reg = p.reg ?? r2(t.h - t.ot - dot), ot = p.ot ?? r2(t.ot), oRate = p.otRate ?? r2(p.rate * OT_MULT);
     const ma = p.miles * MILE_RATE, rp = reg * p.rate, op = ot * oRate;
     if (p.reg === null) setIn(i, 'reg', reg); else if (init) setIn(i, 'reg', p.reg, true);
     if (p.ot === null) setIn(i, 'ot', ot); else if (init) setIn(i, 'ot', p.ot, true);
     if (p.otRate === null) setIn(i, 'otRate', oRate);
     if (init) { setIn(i, 'full', p.full, true); setIn(i, 'miles', p.miles, true); setIn(i, 'reimb', p.reimb, true); setIn(i, 'rate', p.rate, true); }
-    $(`c${i}th`).textContent = f2(reg + ot); $(`c${i}ma`).textContent = f2(ma);
+    $(`c${i}th`).textContent = f2(reg + ot + dot); $(`c${i}ma`).textContent = f2(ma);
     $(`c${i}rp`).textContent = f2(rp); $(`c${i}op`).textContent = f2(op);
-    const dot = dotTot(n), rf = dot * p.rate * 2, dp = dot > 0 ? Math.max(0, ot - dot) * oRate : 0;   // RPFDO; Double OT Pay = (OT - DOT) x OT rate
-    $(`c${i}rf`).textContent = f2(rf); $(`c${i}dp`).textContent = f2(dp);
-    S.rf += rf; S.dp += dp;
-    S.reg += reg; S.ot += ot; S.th += reg + ot; S.miles += p.miles; S.reimb += p.reimb; S.ma += ma; S.rp += rp; S.op += op;
+    $(`c${i}dt`).textContent = f2(dot); S.dt += dot;
+    const dp = dot * (p.rate * 2);   // Double OT Pay = Double OT x (Hourly Rate x 2)
+    $(`c${i}dp`).textContent = f2(dp); S.dp += dp;
+    S.reg += reg; S.ot += ot; S.th += reg + ot + dot; S.miles += p.miles; S.reimb += p.reimb; S.ma += ma; S.rp += rp; S.op += op;
   });
   $('Treg').textContent = f2(S.reg); $('Tot').textContent = f2(S.ot); $('Tth').textContent = f2(S.th);
   $('Tmiles').textContent = f2(S.miles); $('Treimb').textContent = f2(S.reimb); $('Tma').textContent = f2(S.ma);
   $('Trp').textContent = f2(S.rp); $('Top').textContent = f2(S.op);
-  $('Trf').textContent = f2(S.rf); $('Tdp').textContent = f2(S.dp);
+  $('Tdt').textContent = f2(S.dt); $('Tdp').textContent = f2(S.dp);
   // Total row: no empty cells (rates are weighted averages)
   $('Tfn').textContent = `All employees (${names.length})`;
   calcContractors();
@@ -426,15 +430,15 @@ function refresh() {
 
 /* ---------- export ---------- */
 function tableRows() {
-  const head = ['Name', 'Full Name', 'Regular Hours', 'Overtime', 'Total Hours', 'Mileage Units', 'Reimbursement Expense', 'Miles Amount', 'Hourly Rate', 'Regular Pay', 'Overtime Rate', 'OT Pay', 'RPFDO', 'Double OT Pay'];
+  const head = ['Name', 'Full Name', 'Regular Hours', 'Overtime', 'Double OT', 'Total Hours', 'Mileage Units', 'Reimbursement Expense', 'Miles Amount', 'Hourly Rate', 'Regular Pay', 'Overtime Rate', 'OT Pay', 'Double OT Pay'];
   const rows = [head];
   names.forEach((n, i) => {
     const q = k => document.querySelector(`#t4 input[data-i="${i}"][data-k="${k}"]`);
     const g = id => +$(`c${i}${id}`).textContent, v = k => +q(k).value || 0;
-    rows.push([canon(n), q('full').value, v('reg'), v('ot'), g('th'), v('miles'), v('reimb'), g('ma'), v('rate'), g('rp'), v('otRate'), g('op'), g('rf'), g('dp')]);
+    rows.push([canon(n), q('full').value, v('reg'), v('ot'), g('dt'), g('th'), v('miles'), v('reimb'), g('ma'), v('rate'), g('rp'), v('otRate'), g('op'), g('dp')]);
   });
   const sum = c => r2(rows.slice(1).reduce((s, r) => s + r[c], 0));
-  rows.push(['Total', $('Tfn').textContent, sum(2), sum(3), sum(4), sum(5), sum(6), sum(7), '', sum(9), '', sum(11), sum(12), sum(13)]);
+  rows.push(['Total', $('Tfn').textContent, sum(2), sum(3), sum(4), sum(5), sum(6), sum(7), sum(8), '', sum(10), '', sum(12), sum(13)]);
   return rows;
 }
 $('csv').onclick = () => {
